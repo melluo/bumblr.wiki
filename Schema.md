@@ -33,3 +33,12 @@
 * user_id references users
 * post_id references posts
 * index on [:post_id, :user_id], unique: true
+# tags
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, primary key          |
+| tag_text    | string    | not null                       |
+| author_id   | integer   | not null, indexed, foreign key |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
+* author_id references users
