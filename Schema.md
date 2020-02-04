@@ -1,3 +1,4 @@
+# users
 | column name     | data type | details                   |   
 |-----------------|-----------|---------------------------|
 | id              | integer   | not null, primary key     |   
@@ -7,16 +8,28 @@
 | session_token   | string    | not null, indexed, unique |  
 | created_at      | datetime  | not null                  |  
 | updated_at      | datetime  | not null                  |
-
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
-
-
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+* index on username, unique: true
+* index on email, unique: true
+* index on session_token, unique: true
+# posts
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, primary key          |
+| title       | string    | not null                       |
+| body        | string    | not null                       |
+| author_id   | integer   | not null, indexed, foreign key |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
+* author_id references users
+* index on author_id
+# likes
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, primary key          |
+| user_id     | integer   | not null, indexed, foreign key |
+| post_id     | integer   | not null, indexed, foreign key |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
+* user_id references users
+* post_id references posts
+* index on [:post_id, :user_id], unique: true
