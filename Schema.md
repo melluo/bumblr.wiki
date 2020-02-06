@@ -21,7 +21,7 @@
 | updated_at  | datetime  | not null                       |
 * `followee_id` references `users`
 * `follower_id` references `users`
-* index on `[:post_id, :user_id], unique: true`
+* index on `[:followee_id, :follower_id], unique: true`
 # posts
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
@@ -55,7 +55,7 @@
 | updated_at  | datetime  | not null                       |
 * `user_id` references `users`
 * `post_id` references `posts`
-* index on `[:post_id, :user_id], unique: true`
+* index on `[:post_id, :user_id]`
 # tags
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
@@ -67,3 +67,17 @@
 | updated_at  | datetime  | not null                       |
 * `author_id` references `users`
 * `post_id` references `posts`
+* index on `[:post_id, :author_id, :reblogger_id]`
+# reblogs
+| column name  | data type | details                        |
+|--------------|-----------|--------------------------------|
+| id           | integer   | not null, primary key          |
+| post_id      | integer   | not null, indexed, foreign key |
+| author_id    | integer   | not null, indexed, foreign key |
+| reblogger_id | integer   | not null, indexed, foreign key |
+| created_at   | datetime  | not null                       |
+| updated_at   | datetime  | not null                       |
+* `post_id` references `posts`
+* `author_id` references `users`
+* `reblogger_id` references `users`
+* index on `[:post_id, :author_id, :reblogger_id]`
