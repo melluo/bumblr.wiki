@@ -1,4 +1,4 @@
-# users
+# `users`
 | column name     | data type | details                   |   
 |-----------------|-----------|---------------------------|
 | id              | integer   | not null, primary key     |   
@@ -11,7 +11,7 @@
 * index on `username, unique: true`
 * index on `email, unique: true`
 * index on `session_token, unique: true`
-# follows
+# `follows`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
@@ -22,7 +22,7 @@
 * `followee_id` references `users`
 * `follower_id` references `users`
 * index on `[:followee_id, :follower_id], unique: true`
-# posts
+# `posts`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
@@ -33,7 +33,7 @@
 | updated_at  | datetime  | not null                       |
 * `author_id` references `users`
 * index on `author_id`
-# likes
+# `likes`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
@@ -44,7 +44,7 @@
 * `user_id` references `users`
 * `post_id` references `posts`
 * index on `[:post_id, :user_id], unique: true`
-# comments
+# `comments`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
@@ -56,7 +56,7 @@
 * `user_id` references `users`
 * `post_id` references `posts`
 * index on `[:post_id, :user_id]`
-# tags
+# `tags`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
@@ -68,7 +68,7 @@
 * `author_id` references `users`
 * `post_id` references `posts`
 * index on `[:post_id, :author_id, :reblogger_id]`
-# reblogs
+# `reblogs`
 | column name  | data type | details                        |
 |--------------|-----------|--------------------------------|
 | id           | integer   | not null, primary key          |
