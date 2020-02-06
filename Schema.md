@@ -11,6 +11,17 @@
 * index on `username, unique: true`
 * index on `email, unique: true`
 * index on `session_token, unique: true`
+# follows
+| column name | data type | details                        |
+|-------------|-----------|--------------------------------|
+| id          | integer   | not null, primary key          |
+| followee_id | integer   | not null, indexed, foreign key |
+| follower_id | integer   | not null, indexed, foreign key |
+| created_at  | datetime  | not null                       |
+| updated_at  | datetime  | not null                       |
+* `followee_id` references `users`
+* `follower_id` references `users`
+* index on `[:post_id, :user_id], unique: true`
 # posts
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
@@ -32,17 +43,6 @@
 | updated_at  | datetime  | not null                       |
 * `user_id` references `users`
 * `post_id` references `posts`
-* index on `[:post_id, :user_id], unique: true`
-# follows
-| column name | data type | details                        |
-|-------------|-----------|--------------------------------|
-| id          | integer   | not null, primary key          |
-| followee_id | integer   | not null, indexed, foreign key |
-| follower_id | integer   | not null, indexed, foreign key |
-| created_at  | datetime  | not null                       |
-| updated_at  | datetime  | not null                       |
-* `followee_id` references `users`
-* `follower_id` references `users`
 * index on `[:post_id, :user_id], unique: true`
 # comments
 | column name | data type | details                        |
