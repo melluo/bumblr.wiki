@@ -21,18 +21,18 @@
 | updated_at  | datetime  | not null                       |
 * `followee_id` references `users`
 * `follower_id` references `users`
-* index on `[:followee_id, :follower_id], unique: true`
+* index on `[:followee_id, :follower_id]`
 # `posts`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
 | title       | string    | not null                       |
 | body        | string    | not null                       |
-| author_id   | integer   | not null, indexed, foreign key |
+| user_id     | integer   | not null, indexed, foreign key |
 | created_at  | datetime  | not null                       |
 | updated_at  | datetime  | not null                       |
-* `author_id` references `users`
-* index on `author_id`
+* `user_id` references `users`
+* index on `user_id`
 # `likes`
 | column name | data type | details                        |
 |-------------|-----------|--------------------------------|
@@ -49,23 +49,23 @@
 |-------------|-----------|--------------------------------|
 | id          | integer   | not null, primary key          |
 | tag_text    | string    | not null                       |
-| author_id   | integer   | not null, indexed, foreign key |
+| user_id     | integer   | not null, indexed, foreign key |
 | post_id     | integer   | not null, indexed, foreign key |
 | created_at  | datetime  | not null                       |
 | updated_at  | datetime  | not null                       |
-* `author_id` references `users`
+* `user_id` references `users`
 * `post_id` references `posts`
-* index on `[:post_id, :author_id, :reblogger_id]`
+* index on `[:post_id, :user_id]`
 # `reblogs`
 | column name  | data type | details                        |
 |--------------|-----------|--------------------------------|
 | id           | integer   | not null, primary key          |
 | post_id      | integer   | not null, indexed, foreign key |
-| author_id    | integer   | not null, indexed, foreign key |
+| reblogee_id  | integer   | not null, indexed, foreign key |
 | reblogger_id | integer   | not null, indexed, foreign key |
 | created_at   | datetime  | not null                       |
 | updated_at   | datetime  | not null                       |
 * `post_id` references `posts`
-* `author_id` references `users`
+* `reblogee_id` references `users`
 * `reblogger_id` references `users`
-* index on `[:post_id, :author_id, :reblogger_id]`
+* index on `[:post_id, :reblogee_id, :reblogger_id]`
